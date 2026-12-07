@@ -23,7 +23,7 @@ on its own and keeps ``1/s`` as a per-input-channel fp16 vector
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import torch
 
@@ -76,19 +76,23 @@ def awq_quantize(
     ref = X @ w.T
     act = stats.mean_abs().clamp_min(1e-8)
 
+    # Search alpha with plain min/max ranges (cheap); clipping, if requested,
+    # is applied once to the final scaled weight, as in the paper.
+    search_cfg = replace(cfg, clip_search=False)
     best = (float("inf"), None, 0.0)
     for i in range(n_grid + 1):
         alpha = i / n_grid
         s = act.pow(alpha)
         s = s / (s.max() * s.min()).sqrt()  # keep scales centred around 1
         s = s.half().float()  # stored in fp16, so search with that value
-        qw = quantize_rtn(w * s.unsqueeze(0), cfg)
+        qw = quantize_rtn(w * s.unsqueeze(0), search_cfg)
         qw.in_scale = s
         err = (X @ qw.dequantize().T - ref).pow(2).mean().item()
         if err < best[0]:
-            best = (err, qw, alpha)
-    _, qw, alpha = best
+            best = (err, s, alpha)
+    _, s, alpha = best
     if alpha == 0.0:
-        qw.in_scale = None  # s is all ones up to fp16 rounding; store nothing
-        qw = quantize_rtn(w, cfg)
+        return quantize_rtn(w, cfg), alpha  # no scaling: store no in_scale
+    qw = quantize_rtn(w * s.unsqueeze(0), cfg)
+    qw.in_scale = s
     return qw, alpha
