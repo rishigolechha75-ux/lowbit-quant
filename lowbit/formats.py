@@ -82,7 +82,7 @@ class NumberFormat:
     def encode(self, x: torch.Tensor) -> torch.Tensor:
         """Return the int64 grid index of the nearest value for each element."""
         grid = self.grid.to(x.device, torch.float64)
-        xd = x.to(torch.float64).clamp(grid[0], grid[-1])
+        xd = x.to(torch.float64).contiguous().clamp(grid[0], grid[-1])
         hi = torch.searchsorted(grid, xd).clamp(1, len(grid) - 1)
         lo = hi - 1
         d_lo = xd - grid[lo]
