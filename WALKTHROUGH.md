@@ -57,7 +57,7 @@ WikiText-2 test ──► perplexity over 1024-token windows ──► reports/r
 | `lowbit/quantizer.py` | `QuantConfig` (format, group size, symmetric, clipping), `GroupQuantizer` (`find_params` picks scale/zero for a group, `quantize` snaps values), `QuantizedWeight` (codes + fp16 scales + integer zeros, `dequantize()`), and `quantize_rtn`, the baseline. |
 | `lowbit/gptq.py` | `HessianAccumulator` (running `2/n Σ xxᵀ`) and `gptq_quantize`: Cholesky of the damped inverse Hessian, column-by-column quantization with error feedback, lazy block updates, optional act-order with static groups. |
 | `lowbit/awq.py` | `ActivationStats` and `awq_quantize`: grid-search the exponent `alpha` in `s = mean|x|^alpha`, scored by layer-output error on sampled calibration rows; `alpha = 0` is RTN, so it cannot do worse than RTN on calibration data. |
-| `lowbit/packing.py` | Packs b-bit codes into a little-endian bit stream (works for 3 bits too) and computes exact storage bytes. |
+| `lowbit/packing.py` | Packs b-bit codes into a little-endian bit stream (works for 3 bits too), stores MX scales as one-byte E8M0 exponents, and computes exact storage bytes. |
 | `lowbit/model.py` | Finds blocks in GPT-2 / Llama-style models, handles GPT-2's `Conv1D` (weights stored transposed), runs the block-sequential calibration with hooks and an early stop after the current block. |
 | `lowbit/evaluate.py` | WikiText-2 loading, calibration sampling, non-overlapping-window perplexity, model size accounting (tied embeddings counted once). |
 | `lowbit/cli.py` | `python -m lowbit formats` and `python -m lowbit quantize ...`. |
