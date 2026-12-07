@@ -70,9 +70,12 @@ class NumberFormat:
     def round(self, x: torch.Tensor) -> torch.Tensor:
         """Snap ``x`` to the nearest grid value (values are clamped first).
 
-        Ties are broken toward the grid point with an even index. For the
-        minifloat grids that is exactly IEEE round-half-to-even, because the
-        index parity of a non-negative minifloat equals its mantissa parity.
+        Ties are broken toward the grid point whose distance (in grid steps)
+        from zero is even. For minifloat grids that is IEEE round-half-to-even,
+        because a value's step count from zero has the parity of its mantissa;
+        for integer grids it is ordinary round-half-to-even. (Using the raw
+        index parity would be wrong when the grid has an odd number of
+        negative entries, e.g. FP4 E2M1 with zero at index 7.)
         """
         return self.grid.to(x.device, x.dtype)[self.encode(x)]
 
@@ -84,7 +87,8 @@ class NumberFormat:
         lo = hi - 1
         d_lo = xd - grid[lo]
         d_hi = grid[hi] - xd
-        pick_hi = (d_hi < d_lo) | ((d_hi == d_lo) & (hi % 2 == 0))
+        zero_idx = int(torch.argmin(grid.abs()))
+        pick_hi = (d_hi < d_lo) | ((d_hi == d_lo) & ((hi - zero_idx) % 2 == 0))
         return torch.where(pick_hi, hi, lo)
 
     def decode(self, codes: torch.Tensor, dtype=torch.float32) -> torch.Tensor:
