@@ -13,6 +13,7 @@ import math
 import numpy as np
 import torch
 
+from .formats import get_format
 from .quantizer import QuantizedWeight, QuantConfig
 
 
@@ -49,7 +50,7 @@ def pack_weight(qw: QuantizedWeight) -> dict:
     bits = qw.cfg.bits
     out = {
         "codes": pack_bits(qw.codes, bits),
-        "scales": qw.scales,
+        "scales": _encode_scales(qw),
         "shape": torch.tensor(qw.shape),
     }
     if qw.zeros is not None:
@@ -62,18 +63,34 @@ def pack_weight(qw: QuantizedWeight) -> dict:
 def unpack_weight(d: dict, cfg: QuantConfig) -> QuantizedWeight:
     rows, cols = (int(v) for v in d["shape"])
     codes = unpack_bits(d["codes"], cfg.bits, rows * cols).reshape(rows, cols)
+    scales = d["scales"]
+    if scales.dtype == torch.int8:  # E8M0 shared exponent (MX formats)
+        scales = torch.pow(2.0, scales.float())
     zeros = None
     if "zeros" in d:
-        zeros = unpack_bits(d["zeros"], cfg.bits, d["scales"].numel()).reshape(d["scales"].shape)
-    return QuantizedWeight(codes, d["scales"], zeros, cfg, d.get("in_scale"))
+        zeros = unpack_bits(d["zeros"], cfg.bits, scales.numel()).reshape(scales.shape)
+    return QuantizedWeight(codes, scales, zeros, cfg, d.get("in_scale"))
+
+
+def _encode_scales(qw: QuantizedWeight) -> torch.Tensor:
+    """fp16 scales as-is; power-of-two (MX) scales as an 8-bit exponent."""
+    if get_format(qw.cfg.fmt).power_of_two_scale:
+        return torch.log2(qw.scales.float()).round().to(torch.int8)
+    return qw.scales
+
+
+def _scale_bytes(qw: QuantizedWeight) -> int:
+    per = 1 if get_format(qw.cfg.fmt).power_of_two_scale else qw.scales.element_size()
+    return qw.scales.numel() * per
 
 
 def weight_nbytes(qw: QuantizedWeight) -> int:
-    """Exact bytes needed to store ``qw`` (packed codes + scales + zeros +
+    """Exact bytes needed to store ``qw`` (packed codes + scales (fp16, or one
+    byte E8M0 for MX formats) + zeros +
     optional per-channel input scale), excluding the small shape header."""
     bits = qw.cfg.bits
     n = packed_nbytes(qw.codes.numel(), bits)
-    n += qw.scales.numel() * qw.scales.element_size()
+    n += _scale_bytes(qw)
     if qw.zeros is not None:
         n += packed_nbytes(qw.zeros.numel(), bits)
     if qw.in_scale is not None:

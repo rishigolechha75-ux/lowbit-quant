@@ -169,3 +169,14 @@ def test_pack_weight_roundtrip_and_size():
     assert weight_nbytes(qw) == stored
     # 48*256 3-bit codes + 48*4 fp16 scales + 48*4 3-bit zeros
     assert weight_nbytes(qw) == 4608 + 384 + 72
+
+
+def test_mx_scales_stored_as_one_byte_exponent():
+    torch.manual_seed(6)
+    cfg = QuantConfig("mxfp4", 32)
+    qw = quantize_rtn(torch.randn(8, 64), cfg)
+    d = pack_weight(qw)
+    assert d["scales"].dtype == torch.int8
+    assert torch.equal(unpack_weight(d, cfg).dequantize(), qw.dequantize())
+    # 4-bit codes + one E8M0 byte per 32 values = 4.25 bits per weight
+    assert weight_nbytes(qw) * 8 / qw.codes.numel() == 4.25
