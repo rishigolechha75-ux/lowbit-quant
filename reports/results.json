@@ -1,0 +1,596 @@
+{
+  "runs": [
+    {
+      "model": "openai-community/gpt2",
+      "method": "dense",
+      "config": null,
+      "act_order": false,
+      "ppl": 30.542877852874618,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 33.5,
+      "memory": {
+        "total_mb": 237.35009765625,
+        "quantized_linear_mb": 0.0,
+        "dense_mb": 237.35009765625,
+        "bits_per_quantized_weight": null
+      },
+      "key": "fp16 baseline|dense|",
+      "label": "fp16 baseline",
+      "bits": 16,
+      "fmt": "fp16",
+      "group_size": null,
+      "wall_seconds": 34.5
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int4",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 0.9,
+      "mean_rel_weight_err": 0.10598197082678477,
+      "ppl": 33.882578472874386,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 28.0,
+      "memory": {
+        "total_mb": 117.43212890625,
+        "quantized_linear_mb": 42.08203125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.15625
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int4\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 4,
+      "fmt": "int4",
+      "group_size": 128,
+      "wall_seconds": 30.1
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int4",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": true,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 15.9,
+      "mean_rel_weight_err": 0.1003763376114269,
+      "ppl": 33.399649274975154,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 29.1,
+      "memory": {
+        "total_mb": 117.43212890625,
+        "quantized_linear_mb": 42.08203125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.15625
+      },
+      "key": "RTN + clip|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": true, \"fmt\": \"int4\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "RTN + clip",
+      "bits": 4,
+      "fmt": "int4",
+      "group_size": 128,
+      "wall_seconds": 46.1
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "awq",
+      "config": {
+        "fmt": "int4",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": true,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 89.5,
+      "mean_rel_weight_err": 0.10506801695252459,
+      "mean_awq_alpha": 0.3166666666666667,
+      "ppl": 32.57076618003989,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 32.0,
+      "memory": {
+        "total_mb": 117.5478515625,
+        "quantized_linear_mb": 42.19775390625,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.167679398148148
+      },
+      "key": "AWQ-style|awq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": true, \"fmt\": \"int4\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "AWQ-style",
+      "bits": 4,
+      "fmt": "int4",
+      "group_size": 128,
+      "wall_seconds": 122.6
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "gptq",
+      "config": {
+        "fmt": "int4",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 58.8,
+      "mean_rel_weight_err": 0.13325188029557467,
+      "ppl": 31.973139747998776,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.0,
+      "memory": {
+        "total_mb": 117.43212890625,
+        "quantized_linear_mb": 42.08203125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.15625
+      },
+      "key": "GPTQ|gptq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int4\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "GPTQ",
+      "bits": 4,
+      "fmt": "int4",
+      "group_size": 128,
+      "wall_seconds": 84.0
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int3",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 0.8,
+      "mean_rel_weight_err": 0.22608419104168812,
+      "ppl": 66.10386602285658,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 23.3,
+      "memory": {
+        "total_mb": 107.22802734375,
+        "quantized_linear_mb": 31.8779296875,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 3.1484375
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int3\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 3,
+      "fmt": "int3",
+      "group_size": 128,
+      "wall_seconds": 25.2
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int3",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": true,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 11.7,
+      "mean_rel_weight_err": 0.1954477575297157,
+      "ppl": 53.50462901476569,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 23.6,
+      "memory": {
+        "total_mb": 107.22802734375,
+        "quantized_linear_mb": 31.8779296875,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 3.1484375
+      },
+      "key": "RTN + clip|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": true, \"fmt\": \"int3\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "RTN + clip",
+      "bits": 3,
+      "fmt": "int3",
+      "group_size": 128,
+      "wall_seconds": 36.5
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "awq",
+      "config": {
+        "fmt": "int3",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": true,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 70.9,
+      "mean_rel_weight_err": 0.20222973078489304,
+      "mean_awq_alpha": 0.3010416666666667,
+      "ppl": 55.51320137600962,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.6,
+      "memory": {
+        "total_mb": 107.35107421875,
+        "quantized_linear_mb": 32.0009765625,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 3.1605902777777777
+      },
+      "key": "AWQ-style|awq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": true, \"fmt\": \"int3\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "AWQ-style",
+      "bits": 3,
+      "fmt": "int3",
+      "group_size": 128,
+      "wall_seconds": 96.7
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "gptq",
+      "config": {
+        "fmt": "int3",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 58.6,
+      "mean_rel_weight_err": 0.28439997136592865,
+      "ppl": 44.36866377420691,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.4,
+      "memory": {
+        "total_mb": 107.22802734375,
+        "quantized_linear_mb": 31.8779296875,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 3.1484375
+      },
+      "key": "GPTQ|gptq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int3\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "GPTQ",
+      "bits": 3,
+      "fmt": "int3",
+      "group_size": 128,
+      "wall_seconds": 84.2
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int2",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 0.8,
+      "mean_rel_weight_err": 0.5179637422164282,
+      "ppl": 3052.0110252255263,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 23.9,
+      "memory": {
+        "total_mb": 97.02392578125,
+        "quantized_linear_mb": 21.673828125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 2.140625
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int2\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 2,
+      "fmt": "int2",
+      "group_size": 128,
+      "wall_seconds": 26.0
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int2",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": true,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 11.9,
+      "mean_rel_weight_err": 0.3776633845021327,
+      "ppl": 4283.41194701421,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.0,
+      "memory": {
+        "total_mb": 97.02392578125,
+        "quantized_linear_mb": 21.673828125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 2.140625
+      },
+      "key": "RTN + clip|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": true, \"fmt\": \"int2\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "RTN + clip",
+      "bits": 2,
+      "fmt": "int2",
+      "group_size": 128,
+      "wall_seconds": 37.1
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "awq",
+      "config": {
+        "fmt": "int2",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": true,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 71.9,
+      "mean_rel_weight_err": 0.3924078904092312,
+      "mean_awq_alpha": 0.3166666666666667,
+      "ppl": 3758.1482027782044,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.0,
+      "memory": {
+        "total_mb": 97.14697265625,
+        "quantized_linear_mb": 21.796875,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 2.1527777777777777
+      },
+      "key": "AWQ-style|awq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": true, \"fmt\": \"int2\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "AWQ-style",
+      "bits": 2,
+      "fmt": "int2",
+      "group_size": 128,
+      "wall_seconds": 97.1
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "gptq",
+      "config": {
+        "fmt": "int2",
+        "group_size": 128,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 58.6,
+      "mean_rel_weight_err": 0.6650012520452341,
+      "ppl": 709.1071450089878,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.1,
+      "memory": {
+        "total_mb": 97.02392578125,
+        "quantized_linear_mb": 21.673828125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 2.140625
+      },
+      "key": "GPTQ|gptq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int2\", \"group_size\": 128, \"symmetric\": false}",
+      "label": "GPTQ",
+      "bits": 2,
+      "fmt": "int2",
+      "group_size": 128,
+      "wall_seconds": 83.8
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "int4",
+        "group_size": 32,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 1.1,
+      "mean_rel_weight_err": 0.0822184009787937,
+      "ppl": 32.18486396842463,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.0,
+      "memory": {
+        "total_mb": 122.17822265625,
+        "quantized_linear_mb": 46.828125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.625
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int4\", \"group_size\": 32, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 4,
+      "fmt": "int4",
+      "group_size": 32,
+      "wall_seconds": 26.3
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "nf4",
+        "group_size": 32,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 1.1,
+      "mean_rel_weight_err": 0.08805441902950406,
+      "ppl": 32.64044936023493,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.1,
+      "memory": {
+        "total_mb": 120.91259765625,
+        "quantized_linear_mb": 45.5625,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.5
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"nf4\", \"group_size\": 32, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 4,
+      "fmt": "nf4",
+      "group_size": 32,
+      "wall_seconds": 26.4
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "fp4_e2m1",
+        "group_size": 32,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 1.1,
+      "mean_rel_weight_err": 0.1011530098815759,
+      "ppl": 33.31165845405486,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 23.9,
+      "memory": {
+        "total_mb": 120.91259765625,
+        "quantized_linear_mb": 45.5625,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.5
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"fp4_e2m1\", \"group_size\": 32, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 4,
+      "fmt": "fp4_e2m1",
+      "group_size": 32,
+      "wall_seconds": 26.2
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "rtn",
+      "config": {
+        "fmt": "mxfp4",
+        "group_size": 32,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 1.1,
+      "mean_rel_weight_err": 0.11672433357064922,
+      "ppl": 35.399485990460946,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.9,
+      "memory": {
+        "total_mb": 118.38134765625,
+        "quantized_linear_mb": 43.03125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.25
+      },
+      "key": "RTN|rtn|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"mxfp4\", \"group_size\": 32, \"symmetric\": false}",
+      "label": "RTN",
+      "bits": 4,
+      "fmt": "mxfp4",
+      "group_size": 32,
+      "wall_seconds": 27.0
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "gptq",
+      "config": {
+        "fmt": "int4",
+        "group_size": 32,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 59.7,
+      "mean_rel_weight_err": 0.10357478990529974,
+      "ppl": 31.35055078256904,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.3,
+      "memory": {
+        "total_mb": 122.17822265625,
+        "quantized_linear_mb": 46.828125,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.625
+      },
+      "key": "GPTQ|gptq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"int4\", \"group_size\": 32, \"symmetric\": false}",
+      "label": "GPTQ",
+      "bits": 4,
+      "fmt": "int4",
+      "group_size": 32,
+      "wall_seconds": 85.2
+    },
+    {
+      "model": "openai-community/gpt2",
+      "method": "gptq",
+      "config": {
+        "fmt": "nf4",
+        "group_size": 32,
+        "symmetric": false,
+        "clip_search": false,
+        "clip_grid": 20,
+        "clip_min": 0.5
+      },
+      "act_order": false,
+      "quant_seconds": 60.3,
+      "mean_rel_weight_err": 0.11003233538940549,
+      "ppl": 31.386115762099003,
+      "tokens": 102300,
+      "windows": 100,
+      "eval_seconds": 24.5,
+      "memory": {
+        "total_mb": 120.91259765625,
+        "quantized_linear_mb": 45.5625,
+        "dense_mb": 75.35009765625,
+        "bits_per_quantized_weight": 4.5
+      },
+      "key": "GPTQ|gptq|{\"clip_grid\": 20, \"clip_min\": 0.5, \"clip_search\": false, \"fmt\": \"nf4\", \"group_size\": 32, \"symmetric\": false}",
+      "label": "GPTQ",
+      "bits": 4,
+      "fmt": "nf4",
+      "group_size": 32,
+      "wall_seconds": 86.0
+    }
+  ],
+  "setup": {
+    "model": "openai-community/gpt2",
+    "eval": "WikiText-2 raw test, first 100 non-overlapping windows of 1024 tokens",
+    "eval_test_tokens_total": 287644,
+    "calibration": "64 random windows of 512 tokens from WikiText-2 train (seed 0)",
+    "dense_dtype_for_memory": "fp16",
+    "torch": "2.15.0",
+    "machine": "Darwin arm64, CPU, 4 threads"
+  }
+}

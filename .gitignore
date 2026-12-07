@@ -8,3 +8,4 @@ cache/
 *.safetensors
 *.bin
 .DS_Store
+reports/benchmark.log
